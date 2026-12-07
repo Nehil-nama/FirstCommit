@@ -4,7 +4,7 @@
 
 FirstCommit turns a confusing GitHub issue into a beginner-friendly plan. Paste an issue link and get a plain-English summary, the files likely to change, step-by-step instructions, and a PR checklist.
 
-**Live demo:** <add your Vercel URL>
+**Live demo:** [first-commit-two-sigma.vercel.app](https://first-commit-two-sigma.vercel.app)
 
 ![Home](docs/home-dark.png#gh-dark-mode-only)
 ![Home](docs/home-light.png#gh-light-mode-only)
