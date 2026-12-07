@@ -21,9 +21,11 @@ function extractJson(text) {
   return JSON.parse(cleaned);
 }
 
-export async function explainIssue(data) {
-  const response = await ai.models.generateContent({
-    model: env.GEMINI_MODEL,
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function generate(model, data) {
+  return ai.models.generateContent({
+    model,
     contents: buildUserPrompt(data),
     config: {
       systemInstruction: SYSTEM_PROMPT,
@@ -32,7 +34,29 @@ export async function explainIssue(data) {
       temperature: 0.3,
     },
   });
+}
 
+async function generateWithRetry(data) {
+  const models = [env.GEMINI_MODEL, env.GEMINI_FALLBACK_MODEL].filter(Boolean);
+  let lastErr;
+
+  for (const model of models) {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        return await generate(model, data);
+      } catch (err) {
+        lastErr = err;
+        const retryable = err.status === 503 || err.status === 429;
+        if (!retryable) throw err;
+        await sleep(1000 * 2 ** attempt); // 1s, 2s, 4s
+      }
+    }
+  }
+  throw lastErr;
+}
+
+export async function explainIssue(data) {
+  const response = await generateWithRetry(data);
   const parsed = explanationSchema.parse(extractJson(response.text));
 
   // drop any file paths the model made up

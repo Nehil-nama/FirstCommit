@@ -6,5 +6,6 @@ export const env = {
   GITHUB_TOKEN: process.env.GITHUB_TOKEN,
   GEMINI_API_KEY: process.env.GEMINI_API_KEY,
   GEMINI_MODEL: process.env.GEMINI_MODEL || "gemini-3.5-flash-lite",
+  GEMINI_FALLBACK_MODEL: process.env.GEMINI_FALLBACK_MODEL,
   MONGO_URI: process.env.MONGO_URI,
 };
