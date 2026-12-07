@@ -19,21 +19,21 @@ export default function IssueInput({ onSubmit, initial = "" }) {
 
   return (
     <form onSubmit={handle} className="space-y-2">
-      <div className="flex flex-col gap-3 sm:flex-row">
+      <div className="flex items-center gap-2 rounded-full border border-slate-700 bg-slate-900 p-1.5 pl-5 focus-within:border-emerald-400">
         <input
           value={url}
           onChange={(e) => setUrl(e.target.value)}
-          placeholder="https://github.com/owner/repo/issues/123"
-          className="flex-1 rounded-lg border border-slate-700 bg-slate-900 px-4 py-3 outline-none focus:border-emerald-400"
+          placeholder="Paste a GitHub issue link"
+          className="min-w-0 flex-1 bg-transparent py-2 outline-none placeholder:text-slate-500"
         />
         <button
           type="submit"
-          className="rounded-lg bg-emerald-500 px-6 py-3 font-semibold text-slate-950 hover:bg-emerald-400"
+          className="rounded-full bg-emerald-500 px-6 py-2.5 font-semibold text-slate-950 hover:bg-emerald-400"
         >
           Explain
         </button>
       </div>
-      {error && <p className="text-sm text-red-400">{error}</p>}
+      {error && <p className="pl-5 text-sm text-red-400">{error}</p>}
     </form>
   );
 }
