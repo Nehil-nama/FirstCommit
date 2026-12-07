@@ -7,6 +7,7 @@ Rules:
 - If you are unsure which files are relevant, return fewer files rather than guessing.
 - Keep steps concrete and actionable.
 - Respond with ONLY valid JSON. No markdown, no backticks, no extra text.
+- Use the provided file contents to make steps specific (name the functions or sections to change). Never claim anything about a file whose contents were not provided.
 
 JSON shape:
 {
@@ -28,6 +29,11 @@ export function buildUserPrompt(data) {
     .map((c) => `@${c.author}: ${clip(c.body, 600)}`)
     .join("\n---\n");
 
+  const fileContents =
+    (data.relevantFiles || [])
+      .map((f) => `--- ${f.path} ---\n${f.content}`)
+      .join("\n\n") || "none";
+
   return `REPO: ${data.repo.fullName}
 DESCRIPTION: ${data.repo.description || "none"}
 MAIN LANGUAGE: ${data.repo.language || "unknown"}
@@ -47,5 +53,8 @@ CONTRIBUTING.md:
 ${clip(data.contributing, 3000)}
 
 FILE LIST (first 400):
-${data.files.slice(0, 400).join("\n")}`;
+${data.files.slice(0, 400).join("\n")}
+
+RELEVANT FILE CONTENTS:
+${fileContents}`;
 }

@@ -68,3 +68,14 @@ export async function fetchIssueData({ owner, repo, issueNumber }) {
     files,
   };
 }
+
+export async function getFileContent(owner, repo, path, ref) {
+  try {
+    const { data } = await octokit.rest.repos.getContent({ owner, repo, path, ref });
+    if (Array.isArray(data) || !data.content || data.size > 100000) return null;
+    return decode(data.content);
+  } catch (err) {
+    if (err.status === 404) return null;
+    throw err;
+  }
+}

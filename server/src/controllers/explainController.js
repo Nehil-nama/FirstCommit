@@ -2,6 +2,7 @@ import Explanation from "../models/Explanation.js";
 import { parseIssueUrl } from "../utils/parseIssueUrl.js";
 import { fetchIssueData } from "../services/githubService.js";
 import { explainIssue } from "../services/llmService.js";
+import { buildContext } from "../services/contextBuilder.js";
 
 export async function explain(req, res, next) {
   try {
@@ -16,7 +17,7 @@ export async function explain(req, res, next) {
       return res.json({ cached: true, issue: cached.issue, explanation: cached.result });
     }
 
-    const data = await fetchIssueData(parsed);
+    const data = await buildContext(await fetchIssueData(parsed), parsed);
     const result = await explainIssue(data);
 
     const issue = {
