@@ -12,3 +12,12 @@ export async function explainIssue(url) {
     throw new Error(err.response?.data?.error || "Could not reach the server.");
   }
 }
+
+export async function findIssues(language, page = 1) {
+  try {
+    const { data } = await api.get("/api/issues", { params: { language, page } });
+    return data;
+  } catch (err) {
+    throw new Error(err.response?.data?.error || "Could not reach the server.");
+  }
+}

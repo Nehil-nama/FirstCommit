@@ -79,3 +79,26 @@ export async function getFileContent(owner, repo, path, ref) {
     throw err;
   }
 }
+
+export async function searchGoodFirstIssues({ language, page = 1, perPage = 20 }) {
+  const parts = ['label:"good first issue"', "state:open", "is:issue", "no:assignee"];
+  if (language) parts.push(`language:"${language}"`);
+
+  const { data } = await octokit.rest.search.issuesAndPullRequests({
+    q: parts.join(" "),
+    sort: "updated",
+    order: "desc",
+    per_page: perPage,
+    page,
+  });
+
+  return data.items.map((i) => ({
+    title: i.title,
+    url: i.html_url,
+    repo: i.repository_url.replace("https://api.github.com/repos/", ""),
+    labels: i.labels.map((l) => (typeof l === "string" ? l : l.name)),
+    comments: i.comments,
+    bodyLength: (i.body || "").length,
+    updatedAt: i.updated_at,
+  }));
+}
