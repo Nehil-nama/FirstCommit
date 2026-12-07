@@ -6,6 +6,7 @@ import Auth from "./pages/Auth.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
 import Loader from "./components/Loader.jsx";
 import { useAuth } from "./context/AuthContext.jsx";
+import NotFound from "./pages/NotFound.jsx";
 
 function Protected({ children }) {
   const { user, loading } = useAuth();
@@ -50,6 +51,7 @@ export default function App() {
           <Route path="/login" element={<Auth mode="login" />} />
           <Route path="/register" element={<Auth mode="register" />} />
           <Route path="/dashboard" element={<Protected><Dashboard /></Protected>} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
     </div>
