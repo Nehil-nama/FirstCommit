@@ -8,4 +8,5 @@ export const env = {
   GEMINI_MODEL: process.env.GEMINI_MODEL || "gemini-3.5-flash-lite",
   GEMINI_FALLBACK_MODEL: process.env.GEMINI_FALLBACK_MODEL,
   MONGO_URI: process.env.MONGO_URI,
+  JWT_SECRET: process.env.JWT_SECRET,
 };

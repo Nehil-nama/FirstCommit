@@ -4,6 +4,7 @@ import { explainIssue } from "../services/api.js";
 import IssueInput from "../components/IssueInput.jsx";
 import Loader from "../components/Loader.jsx";
 import ExplanationCard from "../components/ExplanationCard.jsx";
+import SaveButton from "../components/SaveButton.jsx";
 
 export default function Result() {
   const [params] = useSearchParams();
@@ -35,7 +36,11 @@ export default function Result() {
       {error && (
         <p className="rounded-lg border border-red-900 bg-red-950 p-4 text-red-300">{error}</p>
       )}
-      {data && !loading && <ExplanationCard issue={data.issue} explanation={data.explanation} />}
+      {data && !loading && (
+  <>
+    <SaveButton issue={data.issue} />
+    <ExplanationCard issue={data.issue} explanation={data.explanation} />
+  </>)}
     </div>
   );
 }
