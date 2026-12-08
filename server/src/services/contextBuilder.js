@@ -22,7 +22,7 @@ function extractKeywords(text) {
     .map(([w]) => w);
 }
 
-// files explicitly named in the issue text, e.g. "src/utils/date.js" or "date.js"
+
 function extractMentionedPaths(text, files) {
   const exact = new Set(files);
   const found = new Set();
@@ -74,5 +74,7 @@ export async function buildContext(data, { owner, repo }, maxFiles = 5) {
     )
   ).filter(Boolean);
 
-  return { ...data, relevantFiles };
+    const candidateFiles = [...new Set([...mentioned, ...ranked])].slice(0, 60);
+
+  return { ...data, relevantFiles, candidateFiles };
 }

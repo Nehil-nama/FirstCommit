@@ -13,6 +13,11 @@ const explanationSchema = z.object({
   likelyFiles: z.array(z.object({ path: z.string(), reason: z.string() })),
   steps: z.array(z.object({ title: z.string(), details: z.string() })),
   setupNotes: z.string(),
+  howToTest: z.array(z.string()).default([]),
+  pitfalls: z.array(z.string()).default([]),
+  branchName: z.string().default(""),
+  commitMessage: z.string().default(""),
+  prDescription: z.string().default(""),
   prChecklist: z.array(z.string()),
 });
 
@@ -30,7 +35,7 @@ async function generate(model, data) {
     config: {
       systemInstruction: SYSTEM_PROMPT,
       responseMimeType: "application/json",
-      maxOutputTokens: 4096,
+      maxOutputTokens: 8192,
       temperature: 0.3,
     },
   });
