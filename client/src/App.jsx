@@ -53,7 +53,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100">
       <header className="border-b border-slate-800">
-        <div className="mx-auto flex w-full max-w-7xl items-center gap-3 px-4 py-4 sm:px-6">
+        <div className="flex w-full items-center gap-3 px-4 py-4 sm:px-8">
           <Logo />
 
           {/* desktop nav */}
@@ -93,7 +93,7 @@ export default function App() {
         {/* mobile dropdown */}
         {open && (
           <nav className="border-t border-slate-800 md:hidden">
-            <div className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-3">
+            <div className="flex flex-col gap-1 px-4 py-3 sm:px-8">
               <Link to="/find" className={mobileLink}>Find issues</Link>
               {user ? (
                 <>
