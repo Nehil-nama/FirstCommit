@@ -16,6 +16,10 @@ FirstCommit turns a confusing GitHub issue into a beginner-friendly plan. Paste 
 - **Hallucination guard:** file paths suggested by the AI are validated against the repo's real file tree
 - **Issue finder:** browse open `good first issue` issues by language, ranked by a beginner-fit score
 - **Progress tracker:** save issues and track them from saved to in progress, PR opened and merged
+- **Complete git workflow:** fork, clone, branch, commit, push and PR commands generated with the real repo name and copy buttons
+- **Testing guide, pitfalls and a draft PR description** for every issue
+- **Saved PR checklist:** progress is stored per issue, so it follows you across devices
+- **Mobile-friendly** layout with a responsive menu
 - **Auth:** email and password with JWT
 - **Dark and light themes**
 - **Caching, rate limiting and retry with a fallback model** for AI overload
