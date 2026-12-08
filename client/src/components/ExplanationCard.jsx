@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+import { saveChecklist } from "../services/api.js";
 import StepsList from "./StepsList.jsx";
 import FileList from "./FileList.jsx";
 import GitWorkflow from "./GitWorkflow.jsx";
@@ -22,7 +24,63 @@ const Bullets = ({ items }) => (
   </ul>
 );
 
-export default function ExplanationCard({ issue, explanation: e }) {
+function Checklist({ items, tracked }) {
+  const [done, setDone] = useState(() => new Set(tracked?.checklist || []));
+  const [error, setError] = useState("");
+  const trackedId = tracked?._id;
+
+  const persist = (id, set) => {
+    setError("");
+    saveChecklist(id, [...set]).catch((e) => setError(e.message));
+  };
+
+  useEffect(() => {
+    if (!tracked) return;
+    if (tracked.checklist?.length) {
+      setDone(new Set(tracked.checklist));
+    } else if (done.size) {
+      persist(tracked._id, done); // keep ticks made before saving the issue
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [trackedId]);
+
+  const toggle = (text) => {
+    const next = new Set(done);
+    if (next.has(text)) next.delete(text);
+    else next.add(text);
+    setDone(next);
+    if (trackedId) persist(trackedId, next);
+  };
+
+  const count = items.filter((c) => done.has(c)).length;
+
+  return (
+    <div className="space-y-3">
+      <p className="text-sm text-slate-500">
+        {count} of {items.length} done
+        {!tracked && " · Save this issue to keep your progress"}
+      </p>
+      <ul className="space-y-2">
+        {items.map((c) => (
+          <li key={c}>
+            <label className="flex cursor-pointer items-start gap-3 text-slate-300">
+              <input
+                type="checkbox"
+                checked={done.has(c)}
+                onChange={() => toggle(c)}
+                className="mt-1 h-4 w-4 shrink-0 accent-emerald-500"
+              />
+              <span className={done.has(c) ? "text-slate-500 line-through" : ""}>{c}</span>
+            </label>
+          </li>
+        ))}
+      </ul>
+      {error && <p className="text-sm text-red-400">{error}</p>}
+    </div>
+  );
+}
+
+export default function ExplanationCard({ issue, explanation: e, tracked}) {
   return (
     <div className="space-y-8">
       <div>
@@ -81,11 +139,7 @@ export default function ExplanationCard({ issue, explanation: e }) {
       )}
 
       <Section title="PR checklist">
-        <ul className="space-y-2 text-slate-300">
-          {e.prChecklist.map((c, i) => (
-            <li key={i} className="flex gap-2"><span>☐</span>{c}</li>
-          ))}
-        </ul>
+        <Checklist items={e.prChecklist} tracked={tracked} />
       </Section>
     </div>
   );

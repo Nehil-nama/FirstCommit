@@ -11,6 +11,7 @@ const trackedSchema = new mongoose.Schema(
       enum: ["saved", "in_progress", "pr_opened", "merged"],
       default: "saved",
     },
+    checklist: { type: [String], default: [] },
   },
   { timestamps: true }
 );

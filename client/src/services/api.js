@@ -31,4 +31,8 @@ export const getTracked = () => call(() => api.get("/api/track"));
 export const trackIssue = (body) => call(() => api.post("/api/track", body));
 export const updateTracked = (id, status) =>
   call(() => api.patch(`/api/track/${id}`, { status }));
+export const lookupTracked = (url) =>
+  call(() => api.get("/api/track/lookup", { params: { url } }));
+export const saveChecklist = (id, checklist) =>
+  call(() => api.patch(`/api/track/${id}/checklist`, { checklist }));
 export const deleteTracked = (id) => call(() => api.delete(`/api/track/${id}`));
